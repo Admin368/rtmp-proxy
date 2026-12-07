@@ -1,4 +1,4 @@
-# RTMP Proxy (v4.0.1)
+# RTMP Proxy (v4.0.3)
 
 An authenticated RTMP relay in a Docker container. Point OBS (or anything that speaks RTMP) at this
 server, and it forwards the stream on to YouTube — or to any other RTMP ingest you configure.
