@@ -5,6 +5,7 @@ import { config } from "./config";
 import { startRtmpServer, shutdownRtmp } from "./rtmp/server";
 import { ensureCreatorAccount } from "./services/users";
 import { databasePath, saveSync } from "./store/db";
+import { handleError } from "./web/errors";
 import { createRouter } from "./web/routes";
 import { getServerAddresses, ingestHosts, ingestUrl, ingestUrlSecure, rtmpsEnabled } from "./web/urls";
 
@@ -18,6 +19,7 @@ function main(): void {
   app.disable("x-powered-by");
   app.set("trust proxy", true);
   app.use(createRouter());
+  app.use(handleError);
 
   const server = http.createServer(app);
   server.listen(config.webPort, "0.0.0.0", () => {
