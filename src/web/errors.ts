@@ -14,15 +14,24 @@ import type { ErrorRequestHandler } from "express";
 const CLIENT_LOG_INTERVAL_MS = 60_000;
 const lastLogged = new Map<string, { at: number; suppressed: number }>();
 
-function statusOf(err: unknown): number {
-  const e = err as { status?: unknown; statusCode?: unknown } | null;
-  const raw = typeof e?.status === "number" ? e.status : typeof e?.statusCode === "number" ? e.statusCode : 500;
-  return raw >= 400 && raw < 600 ? raw : 500;
+function isErrorStatus(value: unknown): value is number {
+  return typeof value === "number" && value >= 400 && value < 600;
 }
 
+function statusOf(err: unknown): number {
+  const e = err as { status?: unknown; statusCode?: unknown } | null;
+  if (isErrorStatus(e?.status)) return e.status;
+  if (isErrorStatus(e?.statusCode)) return e.statusCode;
+  return 500;
+}
+
+// body-parser and Express give most client errors a fixed `type`; zlib and similar errors
+// carry a fixed `code` instead. Both come from a small set of library constants, never from
+// the request, so the throttle map stays small.
 function logClientError(status: number, err: unknown, now = Date.now()): void {
-  const e = err as { type?: unknown; message?: unknown } | null;
-  const type = typeof e?.type === "string" ? e.type : String(status);
+  const e = err as { type?: unknown; code?: unknown; message?: unknown } | null;
+  const type =
+    typeof e?.type === "string" ? e.type : typeof e?.code === "string" ? e.code : String(status);
   const entry = lastLogged.get(type);
   if (entry && now - entry.at < CLIENT_LOG_INTERVAL_MS) {
     entry.suppressed++;
