@@ -1,6 +1,6 @@
 {
   "name": "rtmp-proxy",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "description": "Authenticated RTMP relay with accounts, roles and API keys",
   "main": "dist/index.js",
   "scripts": {
@@ -18,7 +18,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "4.22.2",
+    "express": "4.22.3",
     "node-media-server": "2.7.4"
   },
   "devDependencies": {

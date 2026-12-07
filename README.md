@@ -20,7 +20,8 @@ address.
 
 **Streaming through this server?** See the [user guide](docs/USER-GUIDE.md).
 
-Release notes: [`release-notes/v4.0.1.md`](release-notes/v4.0.1.md) (this release),
+Release notes: [`release-notes/v4.0.3.md`](release-notes/v4.0.3.md) (this release),
+[`release-notes/v4.0.1.md`](release-notes/v4.0.1.md),
 [`release-notes/v4.md`](release-notes/v4.md),
 [`release-notes/v3.2.1.md`](release-notes/v3.2.1.md), [`release-notes/v3.2.md`](release-notes/v3.2.md),
 [`release-notes/v3.1.md`](release-notes/v3.1.md), [`release-notes/v3.md`](release-notes/v3.md),
