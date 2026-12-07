@@ -1,7 +1,12 @@
 # pnpm 11 reads overrides from here, not from package.json.
 #
-# express 4.22.2 pins qs ~6.15, which is still short of the 6.16.0 that fixes
-# GHSA-4mjr-xmp4-gh2g (isBuffer DoS) and the bracket-key comma array-limit bypass.
-# qs 6.16 is API-compatible with 6.15, so lift it for every consumer.
+# express 4.22.3 and body-parser 1.20.9 declare qs ~6.16.0, which already
+# resolves to 6.16.2 (>= 6.16.1 fixes GHSA-6pq8-jhm2-2vcw; 6.16.0 fixed
+# GHSA-4mjr-xmp4-gh2g). The override is kept only as a floor so a lockfile
+# re-resolve can never land on a vulnerable 6.16.0 or older.
+#
+# It also caps qs at 6.16.x, matching what express declares. If a future qs
+# fix ships only in 6.17+, widen this (or drop it) together with the express
+# bump that allows it.
 overrides:
-  qs: ">=6.16.0"
+  qs: "~6.16.2"
